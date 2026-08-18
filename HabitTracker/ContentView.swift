@@ -5,62 +5,69 @@
 //  Created by 1 on 17.08.2026.
 //
 
-import SwiftUI
-import SwiftData
+import SwiftUI //library for u interface
+import SwiftData //libralry for work with local db
 
-struct ContentView: View {
+struct ContentView: View{ //structura contenview realizuet protocol View
     @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
-
+    @Query private var habits: [Habit]
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+        NavigationStack {
+            List{
+                if habits.isEmpty {
+                    ContentUnavailableView(
+                        "Нема звичок", systemImage:"checkmark.seal",description: Text( "Нажміть  +,щоб додати звичку"))
+                }else{
+                    ForEach(habits) { habit in
+                        HStack {
+                            Image(systemName: habit.icon)
+                                .font(.title2)
+                                .foregroundColor(.blue)
+                            VStack(alignment:.leading){
+                                Text(habit.title).font(.headline)
+                            }
+                            Spacer()
+                            Button{
+                                habit.isCompletedToday.toggle()
+                            }label:
+                            {
+                                Image(systemName: habit.isCompletedToday ? "checkmark.circle.fill" : "circle")
+                                    .font(.title2)
+                                    .foregroundColor(habit.isCompletedToday ?.green: .gray)
+                            }
+                            .buttonStyle(.plain)
+                            
+                        }
+                    }
+                    .onDelete(perform: deleteHabits)
+                }
+            }
+            .navigationTitle("Мої звички")
+            .toolbar{
+                ToolbarItem(placement: .primaryAction){
+                    Button{
+                        addSampleHabit()
+                    }label:{
+                        Image(systemName: "plus")
                     }
                 }
-                .onDelete(perform: deleteItems)
             }
-#if os(macOS)
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
-#endif
-            .toolbar {
-#if os(iOS)
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-#endif
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
         }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
+    }// end of structura View
+        
+        private func addSampleHabit(){
+            let newHabit = Habit(title: "Пити воду", icon: "drop.fill")
+            modelContext.insert(newHabit)
         }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+        private func deleteHabits(offsets: IndexSet) {
+            for index in offsets{
+                modelContext.delete(habits[index])
             }
         }
     }
-}
+    #Preview {
+        ContentView()
+            .modelContainer(for: Habit.self, inMemory:true)
+    }
+    
 
-#Preview {
-    ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
-}
