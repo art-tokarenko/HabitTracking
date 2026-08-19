@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		630EDDAA3035EDF800B2AED0 /* AddHabitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630EDDA93035EDF800B2AED0 /* AddHabitView.swift */; };
 		63BA8E403033205C003A68E9 /* HabitTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63BA8E3F3033205C003A68E9 /* HabitTrackerApp.swift */; };
 		63BA8E423033205C003A68E9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63BA8E413033205C003A68E9 /* ContentView.swift */; };
 		63BA8E463033205E003A68E9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 63BA8E453033205E003A68E9 /* Assets.xcassets */; };
@@ -35,6 +36,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		630EDDA93035EDF800B2AED0 /* AddHabitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddHabitView.swift; sourceTree = "<group>"; };
 		63BA8E3C3033205C003A68E9 /* HabitTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HabitTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		63BA8E3F3033205C003A68E9 /* HabitTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitTrackerApp.swift; sourceTree = "<group>"; };
 		63BA8E413033205C003A68E9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -77,6 +79,7 @@
 		63BA8E333033205B003A68E9 = {
 			isa = PBXGroup;
 			children = (
+				630EDDA93035EDF800B2AED0 /* AddHabitView.swift */,
 				63BA8E6C30332541003A68E9 /* Habit.swift */,
 				63BA8E3E3033205C003A68E9 /* HabitTracker */,
 				63BA8E523033205E003A68E9 /* HabitTrackerTests */,
@@ -263,6 +266,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				63BA8E423033205C003A68E9 /* ContentView.swift in Sources */,
+				630EDDAA3035EDF800B2AED0 /* AddHabitView.swift in Sources */,
 				63BA8E6D30332541003A68E9 /* Habit.swift in Sources */,
 				63BA8E403033205C003A68E9 /* HabitTrackerApp.swift in Sources */,
 			);

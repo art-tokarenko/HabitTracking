@@ -9,25 +9,25 @@ import SwiftUI //library for u interface
 import SwiftData //libralry for work with local db
 
 struct ContentView: View{ //structura contenview realizuet protocol View
-    @Environment(\.modelContext) private var modelContext
+    @Environment(\.modelContext) private var modelContext//конекст бд для управління
     @Query private var habits: [Habit]
     var body: some View {
         NavigationStack {
-            List{
+            List{// якщо пусто то заглушка
                 if habits.isEmpty {
                     ContentUnavailableView(
                         "Нема звичок", systemImage:"checkmark.seal",description: Text( "Нажміть  +,щоб додати звичку"))
-                }else{
+                }else{//перебор звичок
                     ForEach(habits) { habit in
                         HStack {
-                            Image(systemName: habit.icon)
+                            Image(systemName: habit.icon)//іконка
                                 .font(.title2)
                                 .foregroundColor(.blue)
-                            VStack(alignment:.leading){
+                            VStack(alignment:.leading){//назва
                                 Text(habit.title).font(.headline)
                             }
                             Spacer()
-                            Button{
+                            Button{//нопка для відмітки за день
                                 habit.isCompletedToday.toggle()
                             }label:
                             {
@@ -39,12 +39,12 @@ struct ContentView: View{ //structura contenview realizuet protocol View
                             
                         }
                     }
-                    .onDelete(perform: deleteHabits)
+                    .onDelete(perform: deleteHabits)//видалення звичок свайпом
                 }
             }
             .navigationTitle("Мої звички")
             .toolbar{
-                ToolbarItem(placement: .primaryAction){
+                ToolbarItem(placement: .primaryAction){//кнопка добавлення в правому кутку
                     Button{
                         addSampleHabit()
                     }label:{
@@ -53,19 +53,20 @@ struct ContentView: View{ //structura contenview realizuet protocol View
                 }
             }
         }
-    }// end of structura View
-        
-        private func addSampleHabit(){
-            let newHabit = Habit(title: "Пити воду", icon: "drop.fill")
-            modelContext.insert(newHabit)
-        }
-        private func deleteHabits(offsets: IndexSet) {
-            for index in offsets{
-                modelContext.delete(habits[index])
-            }
+    }// end of body View
+    //тестова звичка
+    private func addSampleHabit(){
+        let newHabit = Habit(title: "Пити воду", icon: "drop.fill")
+        modelContext.insert(newHabit)
+    }
+    //видалення вибраних ел-тів
+    private func deleteHabits(offsets: IndexSet) {
+        for index in offsets{
+            modelContext.delete(habits[index])
         }
     }
-    #Preview {
+} // кінець структури
+    #Preview {//передпросмотр для тестування
         ContentView()
             .modelContainer(for: Habit.self, inMemory:true)
     }
