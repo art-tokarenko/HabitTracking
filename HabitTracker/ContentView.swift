@@ -11,6 +11,7 @@ import SwiftData //libralry for work with local db
 struct ContentView: View{ //structura contenview realizuet protocol View
     @Environment(\.modelContext) private var modelContext//конекст бд для управління
     @Query private var habits: [Habit]
+    @State private var isShowingAddSheet = false
     var body: some View {
         NavigationStack {
             List{// якщо пусто то заглушка
@@ -25,6 +26,14 @@ struct ContentView: View{ //structura contenview realizuet protocol View
                                 .foregroundColor(.blue)
                             VStack(alignment:.leading){//назва
                                 Text(habit.title).font(.headline)
+                                if habit.streakCount > 0 {
+                                    HStack(spacing: 4){
+                                        Image(systemName: "flame.fill").foregroundColor(.orange)
+                                        Text("\(habit.streakCount)")
+                                            .font(.subheadline)
+                                            .foregroundColor(.orange)
+                                    }
+                                }
                             }
                             Spacer()
                             Button{//нопка для відмітки за день
@@ -46,12 +55,15 @@ struct ContentView: View{ //structura contenview realizuet protocol View
             .toolbar{
                 ToolbarItem(placement: .primaryAction){//кнопка добавлення в правому кутку
                     Button{
-                        addSampleHabit()
+                        isShowingAddSheet = true
                     }label:{
                         Image(systemName: "plus")
                     }
                 }
             }
+        }
+        .sheet(isPresented: $isShowingAddSheet){
+            AddHabitView()
         }
     }// end of body View
     //тестова звичка

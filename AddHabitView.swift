@@ -13,7 +13,7 @@ struct AddHabitView: View {
     @Environment(\.modelContext) private var modelContext  // нададоступ до базиданих
     @Environment(\.dismiss) var dismiss//закртити текущий єкран
     @State private var habitTitle: String = ""//звязує те що водимо з перемінною
-    @State private var selectedIcon: String = "start.fill"// іконка за щамовченям
+    @State private var selectedIcon: String = "star.fill"// іконка за щамовченям
     
     let availableIcond: [String] = [//масив іконок в доступі
         "star.fill","heart.fill","bolt.fill","drop.fill","leaf.fill","pills.fill","figure.run","book.fill","guitars.fill","bicycle","brain.head.profile"

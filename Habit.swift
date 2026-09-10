@@ -12,8 +12,26 @@ final class Habit: Identifiable { //makin class 'final ' forbid makin children o
     var id: UUID //unic id
     var title: String//name of habit
     var icon: String//name of system icon
-    var isCompletedToday: Bool//status of habit
     var createAt:Date//date of creation habit
+    
+    var lastCompletedDate: Date?
+    var streakCount: Int
+    
+    var isCompletedToday: Bool {
+        get{
+            guard let lastCompletedDate else {return false}
+            return Calendar.current.isDateInToday(lastCompletedDate)
+        }
+        set{
+            if newValue {
+                lastCompletedDate = Date()
+            }else{
+                lastCompletedDate = nil
+            }
+        }
+    }
+    
+    
     
     init(//initalization  metod who creatin when new user is created
         id: UUID = UUID(),
@@ -21,12 +39,26 @@ final class Habit: Identifiable { //makin class 'final ' forbid makin children o
         icon: String = "star.fill",
         isCompletedToday: Bool = false,
         createAt: Date = Date()
+        streakCount: Int = 0
+        
     )
     {
-        self.id = UUID() //genereting unical id
+        self.id = id //genereting unical id
         self.title = title //fild of object
         self.icon = icon //give icon
-        self.isCompletedToday = isCompletedToday //status
         self.createAt = createAt //data time
+        sel.streakCount = streakCount
+    }
+    private func updateStreakOnCompletetion(){
+        guard let lastCompletedDate else {
+            streakCount = 1
+            return
+        }
+        if Calendar.current.isDateInToday(lastCompletedDate) {return}
+        if Calendar.current.isDateInYesterday(lastCompletedDate) {
+            streakCount += 1
+        }else{
+            streakCount = 1
+        }
     }
 }
